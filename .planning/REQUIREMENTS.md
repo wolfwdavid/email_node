@@ -124,54 +124,54 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | TBD | Pending |
-| AUTH-02 | TBD | Pending |
-| AUTH-03 | TBD | Pending |
-| SYNC-01 | TBD | Pending |
-| SYNC-02 | TBD | Pending |
-| SYNC-03 | TBD | Pending |
-| SYNC-04 | TBD | Pending |
-| SYNC-05 | TBD | Pending |
-| SYNC-06 | TBD | Pending |
-| SYNC-07 | TBD | Pending |
-| AI-01 | TBD | Pending |
-| AI-02 | TBD | Pending |
-| AI-03 | TBD | Pending |
-| AI-04 | TBD | Pending |
-| AI-05 | TBD | Pending |
-| AI-06 | TBD | Pending |
-| AI-07 | TBD | Pending |
-| READ-01 | TBD | Pending |
-| READ-02 | TBD | Pending |
-| READ-03 | TBD | Pending |
-| READ-04 | TBD | Pending |
-| READ-05 | TBD | Pending |
-| READ-06 | TBD | Pending |
-| SCENE-01 | TBD | Pending |
-| SCENE-02 | TBD | Pending |
-| SCENE-03 | TBD | Pending |
-| SCENE-04 | TBD | Pending |
-| SCENE-05 | TBD | Pending |
-| SCENE-06 | TBD | Pending |
-| SCENE-07 | TBD | Pending |
-| SCENE-08 | TBD | Pending |
-| SCENE-09 | TBD | Pending |
-| SCENE-10 | TBD | Pending |
-| TRIAGE-01 | TBD | Pending |
-| TRIAGE-02 | TBD | Pending |
-| TRIAGE-03 | TBD | Pending |
-| TRIAGE-04 | TBD | Pending |
-| TRIAGE-05 | TBD | Pending |
-| META-01 | TBD | Pending |
-| META-02 | TBD | Pending |
-| META-03 | TBD | Pending |
-| META-04 | TBD | Pending |
-| META-05 | TBD | Pending |
+| AUTH-01 | Phase 1 | Pending |
+| AUTH-02 | Phase 1 | Pending |
+| AUTH-03 | Phase 1 | Pending |
+| SYNC-01 | Phase 2 | Pending |
+| SYNC-02 | Phase 2 | Pending |
+| SYNC-03 | Phase 2 | Pending |
+| SYNC-04 | Phase 2 | Pending |
+| SYNC-05 | Phase 2 | Pending |
+| SYNC-06 | Phase 2 | Pending |
+| SYNC-07 | Phase 2 | Pending |
+| AI-01 | Phase 3 | Pending |
+| AI-02 | Phase 3 | Pending |
+| AI-03 | Phase 3 | Pending |
+| AI-04 | Phase 3 | Pending |
+| AI-05 | Phase 3 | Pending |
+| AI-06 | Phase 3 | Pending |
+| AI-07 | Phase 3 | Pending |
+| READ-01 | Phase 2 | Pending |
+| READ-02 | Phase 2 | Pending |
+| READ-03 | Phase 5 | Pending |
+| READ-04 | Phase 3 | Pending |
+| READ-05 | Phase 5 | Pending |
+| READ-06 | Phase 5 | Pending |
+| SCENE-01 | Phase 4 | Pending |
+| SCENE-02 | Phase 4 | Pending |
+| SCENE-03 | Phase 4 | Pending |
+| SCENE-04 | Phase 4 | Pending |
+| SCENE-05 | Phase 4 | Pending |
+| SCENE-06 | Phase 4 | Pending |
+| SCENE-07 | Phase 4 | Pending |
+| SCENE-08 | Phase 4 | Pending |
+| SCENE-09 | Phase 4 | Pending |
+| SCENE-10 | Phase 4 | Pending |
+| TRIAGE-01 | Phase 5 | Pending |
+| TRIAGE-02 | Phase 5 | Pending |
+| TRIAGE-03 | Phase 5 | Pending |
+| TRIAGE-04 | Phase 5 | Pending |
+| TRIAGE-05 | Phase 5 | Pending |
+| META-01 | Phase 1 | Pending |
+| META-02 | Phase 3 | Pending |
+| META-03 | Phase 6 | Pending |
+| META-04 | Phase 2 | Pending |
+| META-05 | Phase 1 | Pending |
 
 **Coverage:**
 - v1 requirements: 43 total
-- Mapped to phases: 0 (assigned during roadmap creation)
-- Unmapped: 43 ⚠️ (resolves after roadmapper runs)
+- Mapped to phases: 43 ✓
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-05-16*
