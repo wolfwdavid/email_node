@@ -69,7 +69,7 @@ Single-user web app: SvelteKit + Threlte + Gmail API + Claude API. Each REQ maps
 - [ ] **META-02**: AI toggle in settings — when disabled, app gracefully falls back to domain-only galaxy mode (D-01 grouping, no topic clustering, no summaries); zero email content sent to Anthropic.
 - [ ] **META-03**: Settings page — "Disconnect Gmail" button (AUTH-03), "Reset cache and re-sync" button, AI on/off toggle (META-02), spend dashboard (running Anthropic cost month-to-date).
 - [ ] **META-04**: Error log — rolling buffer (last 100 errors) persisted in Dexie; exportable as JSON from settings page for debugging.
-- [ ] **META-05**: Production deploy uses a separate OAuth client (separate redirect URI) from dev; `+layout.server.ts` asserts env hostname matches before serving.
+- [x] **META-05**: Production deploy uses a separate OAuth client (separate redirect URI) from dev; `+layout.server.ts` asserts env hostname matches before serving.
 
 ## v2 Requirements
 
@@ -166,7 +166,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | META-02 | Phase 3 | Pending |
 | META-03 | Phase 6 | Pending |
 | META-04 | Phase 2 | Pending |
-| META-05 | Phase 1 | Pending |
+| META-05 | Phase 1 | Complete |
 
 **Coverage:**
 - v1 requirements: 43 total

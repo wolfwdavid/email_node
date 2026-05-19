@@ -38,7 +38,7 @@ Six phases take Email Node from a fresh SvelteKit scaffold to a working single-u
 **Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: SvelteKit scaffold — adapter-node, Svelte 5 (runes), TypeScript strict, ESLint flat config, Prettier, Husky + lint-staged, baseline routing.
+- [x] 01-01: SvelteKit scaffold — adapter-node, Svelte 5 (runes), TypeScript strict, ESLint flat config, Prettier, Husky + lint-staged, baseline routing.
 - [ ] 01-02: OAuth2 server routes — `/auth/start` (build authorize URL with PKCE), `/auth/callback` (exchange code), encrypted refresh-token storage, dev/prod OAuth client split, env assertions.
 - [ ] 01-03: First-run UX — privacy disclosure with checkbox, "Connect Gmail" landing page, disconnect button in header, minimal "Recent 50 threads" list page calling `users.threads.list` via server proxy to prove end-to-end wiring.
 
