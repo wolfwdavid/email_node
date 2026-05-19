@@ -1,0 +1,4 @@
+export default {
+	'*.{js,ts,svelte}': ['prettier --write', 'eslint --fix'],
+	'*.{json,md,yml,yaml,css}': ['prettier --write']
+};
