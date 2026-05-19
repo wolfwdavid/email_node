@@ -1,0 +1,9 @@
+/* Phase 1 — plain CSS only (D-19, no Tailwind). */
+button {
+	font: inherit;
+	cursor: pointer;
+}
+button:disabled {
+	cursor: not-allowed;
+	opacity: 0.4;
+}
