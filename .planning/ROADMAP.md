@@ -63,7 +63,7 @@ Plans:
 Plans:
 - [ ] 02-01: Dexie schema + reactive store layer — `messages`, `syncState`, `errors` tables with indexes; Svelte 5 runes wrapping `liveQuery` for the UI.
 - [ ] 02-02: Gmail proxy client — wrapping fetch with OAuth refresh, `/batch/gmail/v1` support, exponential backoff, retry-after honor, error log emission.
-- [ ] 02-03: Initial 30-day progressive sync — state machine (idle → fetching_recent → fetching_history → live), checkpoint persistence, SSE streaming to browser, resume-after-crash.
+- [ ] 02-03: Initial 30-day progressive sync — state machine (idle → fetching_recent → fetching_history → live), browser-driven batch loop with atomic Dexie checkpoint per batch, /universe rewrite (Dexie-driven SenderList + ThreadDrawer + SyncChip + ErrorFlyout), resume-after-crash.
 - [ ] 02-04: Incremental sync via `history.list` — historyId tracking, poll cadence (5min focused / 30min backgrounded), historyId-404 fallback to recent-window re-sync.
 
 ### Phase 3: Brains
