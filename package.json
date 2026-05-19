@@ -40,5 +40,9 @@
 		"typescript-eslint": "^8.59.4",
 		"vite": "^8.0.7",
 		"vitest": "^4.1.6"
+	},
+	"dependencies": {
+		"@vercel/kv": "^3.0.0",
+		"googleapis": "^171.4.0"
 	}
 }

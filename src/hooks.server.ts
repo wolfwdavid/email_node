@@ -2,6 +2,7 @@ import type { ServerInit, Handle } from '@sveltejs/kit';
 import { dev } from '$app/environment';
 import { env } from '$env/dynamic/private';
 import { assertEnv } from '$lib/server/env';
+import { initTokenStore } from '$lib/server/token-store';
 
 export const init: ServerInit = async () => {
 	assertEnv();
@@ -16,12 +17,14 @@ export const init: ServerInit = async () => {
 			throw new Error(`[boot] PROD must not use localhost redirect; got host=${redirectHost}`);
 		}
 	}
-	// Task 2 will add: await initTokenStore();
+
+	await initTokenStore();
 };
 
 export const handle: Handle = async ({ event, resolve }) => {
-	// Task 2 wires accountEmail + privacyAcceptedThisFlow into event.locals here.
-	event.locals.accountEmail = null;
-	event.locals.privacyAcceptedThisFlow = false;
+	event.locals.accountEmail = event.cookies.get('session_account') ?? null;
+	// privacyAcceptedThisFlow is set per-flow by the landing form action (Plan 01-03).
+	// Default false; the form action re-reads the cookie set by the landing POST.
+	event.locals.privacyAcceptedThisFlow = event.cookies.get('privacy_accepted_flow') === '1';
 	return resolve(event);
 };
