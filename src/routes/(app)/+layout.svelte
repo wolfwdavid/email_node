@@ -1,0 +1,44 @@
+<script lang="ts">
+	import type { Snippet } from 'svelte';
+	import HeaderAccount from '$lib/components/HeaderAccount.svelte';
+	import { resolve } from '$app/paths';
+
+	interface PageData {
+		accountEmail: string;
+	}
+	let { data, children }: { data: PageData; children?: Snippet } = $props();
+</script>
+
+<header class="app-header">
+	<a href={resolve('/universe')} class="title">Email Node</a>
+	<HeaderAccount accountEmail={data.accountEmail} />
+</header>
+
+<main class="app-main">
+	{@render children?.()}
+</main>
+
+<style>
+	.app-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.75rem 1.5rem;
+		border-bottom: 1px solid #1f1f23;
+		background: #0e0e10;
+		position: sticky;
+		top: 0;
+		z-index: 1;
+	}
+	.title {
+		color: #e8e8e8;
+		text-decoration: none;
+		font-weight: 600;
+		font-size: 1rem;
+	}
+	.app-main {
+		max-width: 720px;
+		margin: 0 auto;
+		padding: 1.5rem;
+	}
+</style>
