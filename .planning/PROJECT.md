@@ -12,11 +12,9 @@ Email Node turns your Gmail inbox into an explorable 3D universe instead of a li
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] Connect personal Gmail account via OAuth2 and persist credentials securely — *Validated in Phase 1: Connect & See*
 
 ### Active
-
-- [ ] Connect personal Gmail account via OAuth2 and persist credentials securely
 - [ ] Progressively sync the full inbox history: last 30 days first, older months hydrate in background
 - [ ] Group senders into company/domain nodes (e.g. all `@stripe.com` → one Stripe node)
 - [ ] Cluster company nodes into topic galaxies (Work, Finance, Newsletters, Personal, …) using Claude + embeddings
@@ -72,6 +70,9 @@ Email Node turns your Gmail inbox into an explorable 3D universe instead of a li
 | Sync strategy: progressive (recent → historical) | Owner picked full inbox history; progressive sync is the only way that doesn't waste a user's first 5 minutes | — Pending |
 | Audience: single-user (project owner) v1 | Removes auth/multi-tenancy/billing; lets us prove the visualization works before productizing | — Pending |
 | Composition stays in Gmail (no in-app compose) | Avoids MIME/attachments/rich-text/send-as scope creep; keeps v1 a triage app | — Pending |
+| OAuth CSRF defense: HttpOnly-cookie state-equality (not HMAC) | Functionally equivalent to HMAC-signed state for a single-user app; simpler and avoids a separate signing secret | Validated Phase 1 |
+| Token sealing: AES-256-GCM with `iv.tag.ct` base64 wire format | Authenticated encryption; per-call random IV; tamper-evident — meets the "never plaintext refresh tokens" constraint | Validated Phase 1 |
+| Token store: swappable interface (File in dev, KV in prod) | Lets prod pick Vercel KV without rewriting the OAuth code path; keeps dev frictionless | Validated Phase 1 |
 
 ## Evolution
 
@@ -90,5 +91,9 @@ This document evolves at phase transitions and milestone boundaries.
 3. Audit Out of Scope — reasons still valid?
 4. Update Context with current state
 
+## Current State
+
+Phase 1 (Connect & See) complete — OAuth2 + Gmail wiring is proven end-to-end against a real account; `/universe` renders 50 most-recent threads as a plain list. Next up: Phase 2 (Persistence & Sync) — IndexedDB cache, progressive 30-day sync, resume-after-crash.
+
 ---
-*Last updated: 2026-05-16 after initialization*
+*Last updated: 2026-05-19 after Phase 1 completion*
