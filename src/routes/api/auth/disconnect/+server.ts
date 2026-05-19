@@ -11,8 +11,9 @@ export const POST: RequestHandler = async ({ cookies }) => {
 		if (record) {
 			const oauth2Client = makeOAuth2Client();
 			try {
-				// revokeToken(refreshToken) — NOT revokeCredentials (that has the
-				// expired-access-token bug; see googleapis/google-auth-library-nodejs#1175).
+				// Pass the stored refresh_token directly. Do NOT use the credentials-clearing
+				// helper — it tries to refresh an expired access token first and fails.
+				// See googleapis/google-auth-library-nodejs#1175.
 				await oauth2Client.revokeToken(record.refreshToken);
 			} catch {
 				// Idempotent — if Google says "already revoked", that's the desired end state.
