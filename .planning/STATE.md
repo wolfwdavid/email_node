@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 01-01-PLAN.md (scaffold)
-last_updated: "2026-05-19T18:18:57.667Z"
+stopped_at: Completed 01-02-PLAN.md (OAuth + Gmail backend)
+last_updated: "2026-05-19T18:47:23.716Z"
 last_activity: 2026-05-19
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 3
-  completed_plans: 1
+  completed_plans: 2
   percent: 0
 ---
 
@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-05-16)
 ## Current Position
 
 Phase: 1 of 6 (Connect & See)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: Ready to plan
 Last activity: 2026-05-19
 
@@ -55,6 +55,7 @@ Progress: ░░░░░░░░░░ 0% (0/22 plans complete)
 
 *Updated after each plan completion.*
 | Phase 01-connect-see P01 | 18min | 3 tasks | 21 files |
+| Phase 01-connect-see P02 | 20min | 3 tasks | 18 files |
 
 ## Accumulated Context
 
@@ -69,6 +70,9 @@ Decisions are logged in PROJECT.md `Key Decisions` table (10 decisions captured 
 - [Phase 01-connect-see]: Vite 8 over plan-pinned Vite 6: forced by @sveltejs/vite-plugin-svelte@^7 peer requirement (plan's two pins were internally inconsistent)
 - [Phase 01-connect-see]: lint-staged 16 over plan-pinned 17: v17 requires Node >=22.22.1 (local is 22.14.0); v16 is feature-equivalent for this config
 - [Phase 01-connect-see]: .planning/ and CLAUDE.md added to .prettierignore: GSD planning artifacts are formatter-immune (prevents accidental rewrites)
+- [Phase 01-connect-see]: vi.mock the SvelteKit env shim in tests; process.env mutations don't propagate through $env/dynamic/private during Vitest mode
+- [Phase 01-connect-see]: AES-256-GCM unseal allows empty ciphertext part; seal('') legitimately produces zero-length ct, so iv and tag are the structural requirement
+- [Phase 01-connect-see]: Use Auth.CodeChallengeMethod.S256 enum (from googleapis) for code_challenge_method to satisfy TS strict; runtime value is the string 'S256'
 
 ### Pending Todos
 
@@ -80,6 +84,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-19T18:18:42.905Z
-Stopped at: Completed 01-01-PLAN.md (scaffold)
+Last session: 2026-05-19T18:47:23.710Z
+Stopped at: Completed 01-02-PLAN.md (OAuth + Gmail backend)
 Resume file: None

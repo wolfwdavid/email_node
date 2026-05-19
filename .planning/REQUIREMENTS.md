@@ -9,9 +9,9 @@ Single-user web app: SvelteKit + Threlte + Gmail API + Claude API. Each REQ maps
 
 ### Authentication
 
-- [ ] **AUTH-01**: User can connect Gmail account via OAuth2 PKCE flow, granting `gmail.modify` scope, with refresh token stored server-side encrypted.
-- [ ] **AUTH-02**: App detects expired access tokens and refreshes them transparently; on refresh-token revocation, surfaces a "Reconnect Gmail" UI rather than a hard error.
-- [ ] **AUTH-03**: User can disconnect Gmail from a single button: revokes OAuth token at Google, clears all local caches, returns to the connect-Gmail screen.
+- [x] **AUTH-01**: User can connect Gmail account via OAuth2 PKCE flow, granting `gmail.modify` scope, with refresh token stored server-side encrypted.
+- [x] **AUTH-02**: App detects expired access tokens and refreshes them transparently; on refresh-token revocation, surfaces a "Reconnect Gmail" UI rather than a hard error.
+- [x] **AUTH-03**: User can disconnect Gmail from a single button: revokes OAuth token at Google, clears all local caches, returns to the connect-Gmail screen.
 
 ### Sync & Persistence
 
@@ -65,7 +65,7 @@ Single-user web app: SvelteKit + Threlte + Gmail API + Claude API. Each REQ maps
 
 ### Privacy & Polish
 
-- [ ] **META-01**: In-UI privacy disclosure on first run — plain-language banner explaining what data goes to Anthropic (subject + 200-char snippet for classification; bodies only on explicit Summarize). Acceptance is an explicit checkbox, not a click-through.
+- [x] **META-01**: In-UI privacy disclosure on first run — plain-language banner explaining what data goes to Anthropic (subject + 200-char snippet for classification; bodies only on explicit Summarize). Acceptance is an explicit checkbox, not a click-through.
 - [ ] **META-02**: AI toggle in settings — when disabled, app gracefully falls back to domain-only galaxy mode (D-01 grouping, no topic clustering, no summaries); zero email content sent to Anthropic.
 - [ ] **META-03**: Settings page — "Disconnect Gmail" button (AUTH-03), "Reset cache and re-sync" button, AI on/off toggle (META-02), spend dashboard (running Anthropic cost month-to-date).
 - [ ] **META-04**: Error log — rolling buffer (last 100 errors) persisted in Dexie; exportable as JSON from settings page for debugging.
@@ -124,9 +124,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | Phase 1 | Pending |
-| AUTH-02 | Phase 1 | Pending |
-| AUTH-03 | Phase 1 | Pending |
+| AUTH-01 | Phase 1 | Complete |
+| AUTH-02 | Phase 1 | Complete |
+| AUTH-03 | Phase 1 | Complete |
 | SYNC-01 | Phase 2 | Pending |
 | SYNC-02 | Phase 2 | Pending |
 | SYNC-03 | Phase 2 | Pending |
@@ -162,7 +162,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TRIAGE-03 | Phase 5 | Pending |
 | TRIAGE-04 | Phase 5 | Pending |
 | TRIAGE-05 | Phase 5 | Pending |
-| META-01 | Phase 1 | Pending |
+| META-01 | Phase 1 | Complete |
 | META-02 | Phase 3 | Pending |
 | META-03 | Phase 6 | Pending |
 | META-04 | Phase 2 | Pending |
