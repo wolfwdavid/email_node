@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 01-02-PLAN.md (OAuth + Gmail backend)
-last_updated: "2026-05-19T18:47:23.716Z"
+stopped_at: Completed 01-03-PLAN.md (first-run UX); Phase 1 functionally complete and ready for manual smoke
+last_updated: "2026-05-19T19:09:06.966Z"
 last_activity: 2026-05-19
 progress:
   total_phases: 6
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 3
-  completed_plans: 2
+  completed_plans: 3
   percent: 0
 ---
 
@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-05-16)
 ## Current Position
 
 Phase: 1 of 6 (Connect & See)
-Plan: 2 of 3 in current phase
+Plan: 3 of 3 in current phase
 Status: Ready to plan
 Last activity: 2026-05-19
 
@@ -56,6 +56,7 @@ Progress: ░░░░░░░░░░ 0% (0/22 plans complete)
 *Updated after each plan completion.*
 | Phase 01-connect-see P01 | 18min | 3 tasks | 21 files |
 | Phase 01-connect-see P02 | 20min | 3 tasks | 18 files |
+| Phase 01-connect-see P03 | 14min | 3 tasks | 16 files |
 
 ## Accumulated Context
 
@@ -73,6 +74,10 @@ Decisions are logged in PROJECT.md `Key Decisions` table (10 decisions captured 
 - [Phase 01-connect-see]: vi.mock the SvelteKit env shim in tests; process.env mutations don't propagate through $env/dynamic/private during Vitest mode
 - [Phase 01-connect-see]: AES-256-GCM unseal allows empty ciphertext part; seal('') legitimately produces zero-length ct, so iv and tag are the structural requirement
 - [Phase 01-connect-see]: Use Auth.CodeChallengeMethod.S256 enum (from googleapis) for code_challenge_method to satisfy TS strict; runtime value is the string 'S256'
+- [Phase 01-connect-see]: SvelteKit reserves +-prefixed filenames in src/routes/; test file uses server.test.ts (no +)
+- [Phase 01-connect-see]: untrack(() => prop) pattern for one-shot prop-to-state initialization in Svelte 5
+- [Phase 01-connect-see]: Modal Escape-dismiss via document-level keydown listener (onMount) to satisfy Svelte 5 a11y
+- [Phase 01-connect-see]: In-app hrefs go through resolve() from /paths (eslint svelte/no-navigation-without-resolve)
 
 ### Pending Todos
 
@@ -84,6 +89,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-19T18:47:23.710Z
-Stopped at: Completed 01-02-PLAN.md (OAuth + Gmail backend)
+Last session: 2026-05-19T19:09:06.960Z
+Stopped at: Completed 01-03-PLAN.md (first-run UX); Phase 1 functionally complete and ready for manual smoke
 Resume file: None
