@@ -1,42 +1,42 @@
-# sv
+# Email Node
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Your Gmail inbox as a 3D universe.
 
-## Creating a project
+Single-user web app. SvelteKit + Threlte + Gmail API + Claude API.
+See `.planning/PROJECT.md` for the vision and `.planning/ROADMAP.md` for the build plan.
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Quickstart (dev)
 
-```sh
-# create a new project
-npx sv create my-app
-```
+```bash
+# 1. Install
+npm install
 
-To recreate this project with the same configuration:
+# 2. Configure env
+cp .env.example .env.local
+#   Fill in GOOGLE_OAUTH_CLIENT_ID + GOOGLE_OAUTH_CLIENT_SECRET from
+#   https://console.cloud.google.com/apis/credentials (create a DEV
+#   OAuth client with redirect http://localhost:5173/api/auth/callback).
+#
+#   Generate TOKEN_ENCRYPTION_KEY:
+#     node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"
 
-```sh
-# recreate this project
-npx sv@0.15.3 create --template minimal --types ts --install npm .
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+# 3. Run
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+## Quality gates
 
-To create a production version of your app:
-
-```sh
-npm run build
+```bash
+npm run lint              # prettier --check + eslint
+npm run check             # svelte-check
+npm run test -- --run     # vitest (passes with zero tests in Phase 1)
+npm run build             # adapter-node production build
 ```
 
-You can preview the production build with `npm run preview`.
+All four must exit 0 before any commit lands (enforced by Husky pre-commit).
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+## Privacy
+
+Email metadata (subject + first 200 characters of each thread) is sent to Anthropic
+for clustering. Full email bodies stay local and are only sent on explicit "Summarize"
+click. The in-app disclosure on first connect covers the full data flow.
