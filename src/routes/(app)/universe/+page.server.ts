@@ -6,7 +6,7 @@ import {
 	withInvalidGrantRecovery
 } from '$lib/server/gmail/client';
 import { listRecentThreadsMetadata } from '$lib/server/gmail/threads';
-import { relativeDate } from '$lib/server/relativeDate';
+import { relativeDate } from '$lib/utils/relativeDate';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	// (app)/+layout.server.ts already redirected if accountEmail is null,

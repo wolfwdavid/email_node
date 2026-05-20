@@ -30,6 +30,7 @@
 		"eslint-config-prettier": "^9.1.2",
 		"eslint-plugin-svelte": "^3.17.1",
 		"globals": "^15.15.0",
+		"happy-dom": "^20.9.0",
 		"husky": "^9.1.7",
 		"lint-staged": "^16.4.0",
 		"prettier": "^3.8.3",
@@ -42,7 +43,9 @@
 		"vitest": "^4.1.6"
 	},
 	"dependencies": {
+		"@humanspeak/svelte-virtual-list": "^0.4.6",
 		"@vercel/kv": "^3.0.0",
+		"dexie": "^4.4.2",
 		"googleapis": "^171.4.0"
 	}
 }
