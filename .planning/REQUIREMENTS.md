@@ -17,8 +17,8 @@ Single-user web app: SvelteKit + Threlte + Gmail API + Claude API. Each REQ maps
 
 - [ ] **SYNC-01**: App performs progressive initial sync — recent 30 days first (visible in galaxy within 5 seconds of auth), older history streams in the background until the full inbox is hydrated.
 - [ ] **SYNC-02**: App performs incremental sync via `users.history.list` against a stored `historyId`; polls every 5 minutes when focused and 30 minutes when backgrounded.
-- [ ] **SYNC-03**: All Gmail API calls go through a wrapping client that handles 429 / 5xx with exponential backoff (1s/2s/4s/8s/60s, plus `Retry-After` honor) and uses the `/batch/gmail/v1` endpoint for bulk message fetches (≤100 IDs/batch).
-- [ ] **SYNC-04**: All email metadata, embeddings (int8 quantized), cluster centroids, company-node aggregates, and logo blobs persist in IndexedDB via Dexie; never re-fetched if already present.
+- [x] **SYNC-03**: All Gmail API calls go through a wrapping client that handles 429 / 5xx with exponential backoff (1s/2s/4s/8s/60s, plus `Retry-After` honor) and uses the `/batch/gmail/v1` endpoint for bulk message fetches (≤100 IDs/batch).
+- [x] **SYNC-04**: All email metadata, embeddings (int8 quantized), cluster centroids, company-node aggregates, and logo blobs persist in IndexedDB via Dexie; never re-fetched if already present.
 - [ ] **SYNC-05**: Every sync stage has explicit loading, empty, and error UI states ("Loading 12,431 of 87,209 emails," "Rate limited — backing off," "Brandfetch unreachable, using favicon"); never silent spinners.
 - [ ] **SYNC-06**: Sync state machine persists progress every batch; on crash/reload, resumes from the last successful checkpoint instead of restarting.
 - [ ] **SYNC-07**: On `historyId` invalidation (404 from `history.list` after long offline period), falls back to a recent-window re-sync rather than failing.
@@ -35,8 +35,8 @@ Single-user web app: SvelteKit + Threlte + Gmail API + Claude API. Each REQ maps
 
 ### Reading
 
-- [ ] **READ-01**: Clicking a company node opens a side drawer overlay that lists the node's threads (most-recent first), each row showing subject, snippet, date, read/unread state, and star state.
-- [ ] **READ-02**: All triage and read-state operations are thread-level (operate on `threadId` via `users.threads.modify`), matching Gmail's conversation model.
+- [x] **READ-01**: Clicking a company node opens a side drawer overlay that lists the node's threads (most-recent first), each row showing subject, snippet, date, read/unread state, and star state.
+- [x] **READ-02**: All triage and read-state operations are thread-level (operate on `threadId` via `users.threads.modify`), matching Gmail's conversation model.
 - [ ] **READ-03**: Search input (top of drawer or persistent header) queries `messages.list?q=...`; results populate a result pane AND visually highlight matching nodes in the galaxy (both surfaces, result pane is the primary).
 - [ ] **READ-04**: Each thread in the drawer has a "Summarize" button that, on click, invokes AI-05 and displays the resulting summary inline.
 - [ ] **READ-05**: Each thread has an "Open in Gmail" deep link to `mail.google.com/mail/u/0/#inbox/<threadId>` — this is the only path to compose/reply (compose is anti-feature).
@@ -68,7 +68,7 @@ Single-user web app: SvelteKit + Threlte + Gmail API + Claude API. Each REQ maps
 - [x] **META-01**: In-UI privacy disclosure on first run — plain-language banner explaining what data goes to Anthropic (subject + 200-char snippet for classification; bodies only on explicit Summarize). Acceptance is an explicit checkbox, not a click-through.
 - [ ] **META-02**: AI toggle in settings — when disabled, app gracefully falls back to domain-only galaxy mode (D-01 grouping, no topic clustering, no summaries); zero email content sent to Anthropic.
 - [ ] **META-03**: Settings page — "Disconnect Gmail" button (AUTH-03), "Reset cache and re-sync" button, AI on/off toggle (META-02), spend dashboard (running Anthropic cost month-to-date).
-- [ ] **META-04**: Error log — rolling buffer (last 100 errors) persisted in Dexie; exportable as JSON from settings page for debugging.
+- [x] **META-04**: Error log — rolling buffer (last 100 errors) persisted in Dexie; exportable as JSON from settings page for debugging.
 - [x] **META-05**: Production deploy uses a separate OAuth client (separate redirect URI) from dev; `+layout.server.ts` asserts env hostname matches before serving.
 
 ## v2 Requirements
@@ -129,8 +129,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AUTH-03 | Phase 1 | Complete |
 | SYNC-01 | Phase 2 | Pending |
 | SYNC-02 | Phase 2 | Pending |
-| SYNC-03 | Phase 2 | Pending |
-| SYNC-04 | Phase 2 | Pending |
+| SYNC-03 | Phase 2 | Complete |
+| SYNC-04 | Phase 2 | Complete |
 | SYNC-05 | Phase 2 | Pending |
 | SYNC-06 | Phase 2 | Pending |
 | SYNC-07 | Phase 2 | Pending |
@@ -141,8 +141,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AI-05 | Phase 3 | Pending |
 | AI-06 | Phase 3 | Pending |
 | AI-07 | Phase 3 | Pending |
-| READ-01 | Phase 2 | Pending |
-| READ-02 | Phase 2 | Pending |
+| READ-01 | Phase 2 | Complete |
+| READ-02 | Phase 2 | Complete |
 | READ-03 | Phase 5 | Pending |
 | READ-04 | Phase 3 | Pending |
 | READ-05 | Phase 5 | Pending |
@@ -165,7 +165,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | META-01 | Phase 1 | Complete |
 | META-02 | Phase 3 | Pending |
 | META-03 | Phase 6 | Pending |
-| META-04 | Phase 2 | Pending |
+| META-04 | Phase 2 | Complete |
 | META-05 | Phase 1 | Complete |
 
 **Coverage:**

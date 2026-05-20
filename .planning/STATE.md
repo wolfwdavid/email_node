@@ -2,16 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: planning
-stopped_at: Phase 2 context gathered
-last_updated: "2026-05-19T20:16:54.018Z"
-last_activity: 2026-05-19
+status: unknown
+stopped_at: Completed 02-01-PLAN.md (Dexie schema + reactive stores)
+last_updated: "2026-05-20T16:41:20.342Z"
 progress:
   total_phases: 6
   completed_phases: 1
-  total_plans: 3
-  completed_plans: 3
-  percent: 0
+  total_plans: 7
+  completed_plans: 5
 ---
 
 # Project State
@@ -21,16 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-05-16)
 
 **Core value:** Looking at the universe should immediately reveal who's been talking to you and what about — in one glance, with zero scrolling.
-**Current focus:** Phase 1 — Connect & See
+**Current focus:** Phase 02 — persistence-sync
 
 ## Current Position
 
-Phase: 2 of 6 (persistence & sync)
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-05-19
-
-Progress: ░░░░░░░░░░ 0% (0/22 plans complete)
+Phase: 02 (persistence-sync) — EXECUTING
+Plan: 2 of 4
 
 ## Performance Metrics
 
@@ -57,6 +51,8 @@ Progress: ░░░░░░░░░░ 0% (0/22 plans complete)
 | Phase 01-connect-see P01 | 18min | 3 tasks | 21 files |
 | Phase 01-connect-see P02 | 20min | 3 tasks | 18 files |
 | Phase 01-connect-see P03 | 14min | 3 tasks | 16 files |
+| Phase 02-persistence-sync P02-02 | 15min | 3 tasks | 10 files |
+| Phase 02-persistence-sync P01 | 16 | 3 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -78,6 +74,13 @@ Decisions are logged in PROJECT.md `Key Decisions` table (10 decisions captured 
 - [Phase 01-connect-see]: untrack(() => prop) pattern for one-shot prop-to-state initialization in Svelte 5
 - [Phase 01-connect-see]: Modal Escape-dismiss via document-level keydown listener (onMount) to satisfy Svelte 5 a11y
 - [Phase 01-connect-see]: In-app hrefs go through resolve() from /paths (eslint svelte/no-navigation-without-resolve)
+- [Phase 02-persistence-sync]: Single module-level BackoffController singleton — one queue for the sync loop, one subscription surface for the chip
+- [Phase 02-persistence-sync]: gmailBatchGet returns BatchClientResult { results, events } to keep server modules free of Dexie imports; browser translates events to D-18 rows via emit-error
+- [Phase 02-persistence-sync]: BATCH_SIZE_DEFAULT=50 / BATCH_SIZE_FIRST_RENDER=10 / INTER_BATCH_PAUSE_MS=250 — Google-recommended chunk size, first-render budget, and burst-limit safe pause
+- [Phase 02-persistence-sync]: fromStore() returns { current } in Svelte 5 — not a store contract; tests subscribe to underlying Dexie Observable directly
+- [Phase 02-persistence-sync]: Dexie 4 Observable vs Svelte 5 Readable type mismatch bridged via asReadable<T>() cast helper inside stores.ts
+- [Phase 02-persistence-sync]: happy-dom test env opt-in via per-file docblock; fake-indexeddb/auto for IDB. Keeps global env=node for Phase 1 server tests
+- [Phase 02-persistence-sync]: Compound-index range bounds use [-Infinity, Infinity] (number sentinels) — cleaner than Dexie.minKey/maxKey in Dexie 4 typings
 
 ### Pending Todos
 
@@ -89,6 +92,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-19T20:16:54.008Z
-Stopped at: Phase 2 context gathered
-Resume file: .planning/phases/02-persistence-sync/02-CONTEXT.md
+Last session: 2026-05-20T16:41:20.334Z
+Stopped at: Completed 02-01-PLAN.md (Dexie schema + reactive stores)
+Resume file: None
