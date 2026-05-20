@@ -124,9 +124,12 @@ describe('gmailBatchGet — SYNC-03 batch mechanics', () => {
 			)
 		);
 		const p = gmailBatchGet(['m-x'], 'token');
-		// Advance through up to 5 retry windows (each driven by Retry-After: 1s).
+		// Attach the rejection assertion immediately so the promise has a
+		// handler before any rejection lands — avoids stray unhandled-rejection
+		// warnings while we advance timers across the 5 retry windows.
+		const rejected = expect(p).rejects.toThrow(/backoff/i);
 		for (let i = 0; i < 10; i++) await vi.advanceTimersByTimeAsync(1000);
-		await expect(p).rejects.toThrow(/backoff/i);
+		await rejected;
 		vi.useRealTimers();
 	});
 
