@@ -19,6 +19,15 @@
 			) {
 				const { worker } = await import('../../../mocks/browser');
 				await worker.start({ onUnhandledRequest: 'bypass' });
+				// Plan 02-04 — expose the Dexie singleton + the incremental-poll
+				// runner under test mode so E2E tests can seed state and trigger
+				// a poll synchronously (history-expired fallback chip test).
+				const { db } = await import('$lib/db/schema');
+				const incrementalPoll = await import('$lib/sync/incremental-poll');
+				(window as unknown as { __emailNodeDb: typeof db }).__emailNodeDb = db;
+				(
+					window as unknown as { __emailNodeRunIncrementalPoll: () => Promise<void> }
+				).__emailNodeRunIncrementalPoll = incrementalPoll.runIncrementalPoll;
 			}
 
 			// BLOCKER 7 Option B — bootSyncStateMachine takes NO args. Auth is server-side

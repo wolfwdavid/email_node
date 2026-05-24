@@ -1,6 +1,7 @@
 import { db, type MessageRow, type SyncStateRow } from '$lib/db/schema';
 import { logBackoff, logGmailError } from './emit-error';
 import { parseGmailMessageToRow } from './parse-message';
+import { scheduleNextPoll, stopIncrementalPoll } from './incremental-poll';
 import {
 	BATCH_SIZE_DEFAULT,
 	BATCH_SIZE_FIRST_RENDER,
@@ -44,12 +45,16 @@ export async function bootSyncStateMachine(): Promise<void> {
 		await transitionToLive();
 		return;
 	}
-	// phase === 'live' → nothing to do here.
+	// phase === 'live' → boot incremental polling (Plan 02-04).
+	scheduleNextPoll();
 }
 
 /** Stop the in-flight sync loop (used on unmount or disconnect). */
 export function stopSyncStateMachine(): void {
 	stopRequested = true;
+	// Plan 02-04 — cancel any pending incremental poll timer and remove the
+	// visibilitychange handler so the page can be torn down cleanly.
+	stopIncrementalPoll();
 }
 
 async function startInitialSync(): Promise<void> {
@@ -188,7 +193,10 @@ async function transitionToLive(): Promise<void> {
 		recentPageToken: null,
 		lastSuccessfulPollAt: Date.now()
 	});
-	// Plan 02-04 starts incremental polling from here.
+	// Plan 02-04 — start the incremental poll loop. scheduleNextPoll is
+	// idempotent and visibility-aware; it will use the focused cadence (5 min)
+	// or hidden cadence (30 min) based on document.visibilityState.
+	scheduleNextPoll();
 }
 
 /**

@@ -27,6 +27,17 @@ const inAppHandlers = [
 			body: fixture30dMetadata[id]
 		}));
 		return HttpResponse.json({ results, events: [] });
+	}),
+	// Plan 02-04 — in-app proxy for the incremental poll. Mirrors the Gmail
+	// fixture: startHistoryId='expired_id' returns 404 to drive SYNC-07 fallback
+	// in E2E; default returns an empty delta.
+	http.get('*/api/gmail/history', ({ request }) => {
+		const url = new URL(request.url);
+		const startHistoryId = url.searchParams.get('startHistoryId');
+		if (startHistoryId === 'expired_id') {
+			return new HttpResponse('history_expired', { status: 404 });
+		}
+		return HttpResponse.json({ history: [], historyId: '1000001', nextPageToken: null });
 	})
 ];
 

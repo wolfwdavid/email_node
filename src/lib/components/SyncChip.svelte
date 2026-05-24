@@ -66,12 +66,25 @@
 	const lastPoll = $derived(syncState.current?.lastSuccessfulPollAt ?? null);
 	const errorCount = $derived(totalErrorCount);
 
-	const activeWarning = $derived(backoffState.status === 'backing_off');
+	// Plan 02-04 — SYNC-07 history-expired surface (D-04). The chip's
+	// "↻ history expired · re-syncing last 30 days" state is driven by the
+	// most-recent error log entry rather than a schema flag (keeps the Dexie
+	// schema at v1; Phase 3 owns the v2 bump). When the fallback recovery
+	// finishes and the state machine transitions back to `live`, this branch
+	// stops matching naturally because phase !== 'fetching_recent'.
+	const isHistoryFallback = $derived(
+		phase === 'fetching_recent' && (errors.current ?? [])[0]?.kind === 'history_fallback'
+	);
+
+	const activeWarning = $derived(backoffState.status === 'backing_off' || isHistoryFallback);
 
 	// WARNING 8 — D-02 "honest counts" with comma separators per locale.
 	const chipText = $derived.by(() => {
 		if (backoffState.status === 'backing_off') {
 			return `⚠ rate limited · retrying in ${countdown}s`;
+		}
+		if (isHistoryFallback) {
+			return '↻ history expired · re-syncing last 30 days';
 		}
 		if (phase === 'idle') return '';
 		const totalStr =

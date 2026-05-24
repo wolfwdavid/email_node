@@ -64,3 +64,43 @@ test('error flyout — chip click opens flyout with Copy-as-JSON', async ({ page
 	await expect(page.locator('[data-testid="error-flyout"]')).toBeVisible();
 	await expect(page.locator('[data-testid="copy-json-btn"]')).toBeVisible();
 });
+
+// Plan 02-04 — SYNC-07 fallback chip surface (D-04).
+// Seed Dexie with phase=live + an expired historyId, trigger a poll via the
+// test-mode hook on window, then assert the chip text flips to the
+// "history expired · re-syncing last 30 days" copy.
+test('chip — shows "history expired" state when fallback triggers', async ({ page }) => {
+	await page.goto('/universe?e2e=1');
+	// Wait for the page to fully boot — the test-mode hook attaches the db and
+	// runIncrementalPoll helpers in onMount.
+	await expect(page.locator('[data-testid="sender-row"]').first()).toBeVisible({ timeout: 5000 });
+
+	await page.evaluate(async () => {
+		const win = window as unknown as {
+			__emailNodeDb: { syncState: { put: (row: unknown) => Promise<unknown> } };
+		};
+		await win.__emailNodeDb.syncState.put({
+			id: 1,
+			phase: 'live',
+			historyId: 'expired_id',
+			recentPageToken: null,
+			recentDone: 0,
+			recentTotal: null,
+			historyPageToken: null,
+			historyDone: 0,
+			historyTotal: null,
+			lastSuccessfulPollAt: null,
+			lastAttemptedAt: null
+		});
+	});
+
+	await page.evaluate(async () => {
+		const win = window as unknown as { __emailNodeRunIncrementalPoll: () => Promise<void> };
+		await win.__emailNodeRunIncrementalPoll();
+	});
+
+	await expect(page.locator('[data-testid="sync-chip"]')).toContainText(
+		/history expired|re-syncing/,
+		{ timeout: 5000 }
+	);
+});
