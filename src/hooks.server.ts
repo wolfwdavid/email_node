@@ -7,14 +7,18 @@ import { initTokenStore } from '$lib/server/token-store';
 export const init: ServerInit = async () => {
 	assertEnv();
 
-	const redirectHost = new URL(env.OAUTH_REDIRECT_URI!).hostname;
-	if (dev) {
-		if (redirectHost !== 'localhost' && redirectHost !== '127.0.0.1') {
-			throw new Error(`[boot] DEV expects localhost redirect; got host=${redirectHost}`);
-		}
-	} else {
-		if (redirectHost === 'localhost' || redirectHost === '127.0.0.1') {
-			throw new Error(`[boot] PROD must not use localhost redirect; got host=${redirectHost}`);
+	// PLAYWRIGHT mode is the E2E preview build — skip the dev/prod redirect
+	// guard because the test fixture uses a localhost redirect under preview.
+	if (process.env.PLAYWRIGHT !== '1') {
+		const redirectHost = new URL(env.OAUTH_REDIRECT_URI!).hostname;
+		if (dev) {
+			if (redirectHost !== 'localhost' && redirectHost !== '127.0.0.1') {
+				throw new Error(`[boot] DEV expects localhost redirect; got host=${redirectHost}`);
+			}
+		} else {
+			if (redirectHost === 'localhost' || redirectHost === '127.0.0.1') {
+				throw new Error(`[boot] PROD must not use localhost redirect; got host=${redirectHost}`);
+			}
 		}
 	}
 

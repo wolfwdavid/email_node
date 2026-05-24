@@ -1,52 +1,28 @@
 import { backoff, BackoffExhaustedError } from '$lib/sync/backoff';
+import {
+	BATCH_SIZE_DEFAULT,
+	BATCH_ENDPOINT,
+	INTER_BATCH_PAUSE_MS,
+	type BatchClientEvent,
+	type BatchClientResult,
+	type BatchSubResult,
+	type GmailMessageResource
+} from '$lib/sync/batch-constants';
 
-/**
- * Gmail v1 message resource — minimal fields requested via format=metadata.
- */
-export interface GmailMessageResource {
-	id: string;
-	threadId: string;
-	labelIds?: string[];
-	snippet?: string;
-	internalDate?: string;
-	payload?: { headers?: Array<{ name?: string; value?: string }> };
-}
-
-/** A parsed sub-response inside a batch reply. */
-export interface BatchSubResult {
-	/** Original Content-ID we set on the sub-request (or response part if echoed). */
-	contentId: string;
-	/** Sub-response HTTP status code (200, 404, …). */
-	status: number;
-	/** Parsed JSON body, or null if non-2xx or unparseable. */
-	body: GmailMessageResource | null;
-}
-
-/**
- * Structured event emitted by the batch client during the call.
- * Server code (this file) cannot write to Dexie; instead it surfaces these
- * events and the browser-side caller translates them via emit-error.ts.
- */
-export interface BatchClientEvent {
-	kind: 'backoff' | 'gmail_http';
-	payload: {
-		delayMs?: number;
-		retryAfterMs?: number;
-		httpStatus?: number;
-		endpoint?: string;
-		batchSize?: number;
-	};
-}
-
-export interface BatchClientResult {
-	results: BatchSubResult[];
-	events: BatchClientEvent[];
-}
-
-export const BATCH_SIZE_DEFAULT = 50; // Google's recommended cap (hard limit is 100)
-export const BATCH_SIZE_FIRST_RENDER = 10; // First batch — drives <5s first render
-export const BATCH_ENDPOINT = 'https://www.googleapis.com/batch/gmail/v1';
-export const INTER_BATCH_PAUSE_MS = 250;
+// Re-export the public surface so existing server callers continue to import
+// from this module. Constants + types live in $lib/sync/batch-constants.ts
+// so the browser-side state machine can consume them without tripping the
+// SvelteKit server-import guard.
+export {
+	BATCH_SIZE_DEFAULT,
+	BATCH_ENDPOINT,
+	INTER_BATCH_PAUSE_MS,
+	type BatchClientEvent,
+	type BatchClientResult,
+	type BatchSubResult,
+	type GmailMessageResource
+};
+export { BATCH_SIZE_FIRST_RENDER } from '$lib/sync/batch-constants';
 
 function buildMultipartBody(ids: string[], boundary: string): string {
 	// PITFALL 3 — sub-request URLs are PATH-only inside multipart bodies.

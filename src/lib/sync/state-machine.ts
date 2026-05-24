@@ -7,7 +7,7 @@ import {
 	INTER_BATCH_PAUSE_MS,
 	type BatchClientResult,
 	type GmailMessageResource
-} from '$lib/server/gmail/batch-client';
+} from './batch-constants';
 
 export type SyncPhase = 'idle' | 'fetching_recent' | 'fetching_history' | 'live';
 

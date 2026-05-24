@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { parseGmailMessageToRow } from './parse-message';
-import type { GmailMessageResource } from '$lib/server/gmail/batch-client';
+import type { GmailMessageResource } from './batch-constants';
 
 function meta(
 	headers: Record<string, string>,

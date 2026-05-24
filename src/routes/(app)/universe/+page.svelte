@@ -1,77 +1,54 @@
 <script lang="ts">
-	import ThreadList from '$lib/components/ThreadList.svelte';
-	import { navigating } from '$app/state';
-	import { resolve } from '$app/paths';
+	import { onMount, onDestroy } from 'svelte';
+	import SenderList from '$lib/components/SenderList.svelte';
+	import ThreadDrawer from '$lib/components/ThreadDrawer.svelte';
+	import { bootSyncStateMachine, stopSyncStateMachine } from '$lib/sync/state-machine';
 
-	interface Row {
-		threadId: string;
-		from: string;
-		subject: string;
-		relativeDate: string;
-	}
-	type Data = { status: 'ok'; rows: Row[] } | { status: 'error'; message: string; rows: Row[] };
+	let openDomain: string | null = $state(null);
+	let bootError: string | null = $state(null);
 
-	let { data }: { data: Data } = $props();
-	let isNavigating = $derived(Boolean(navigating.from));
+	onMount(async () => {
+		try {
+			// E2E mode — start the MSW browser worker BEFORE the state machine
+			// fetches anything. SvelteKit module-load order doesn't guarantee the
+			// layout's top-level script runs first under all hydration paths, so
+			// we co-locate the worker bootstrap with the consumer.
+			if (
+				typeof window !== 'undefined' &&
+				new URLSearchParams(window.location.search).get('e2e') === '1'
+			) {
+				const { worker } = await import('../../../mocks/browser');
+				await worker.start({ onUnhandledRequest: 'bypass' });
+			}
+
+			// BLOCKER 7 Option B — bootSyncStateMachine takes NO args. Auth is server-side
+			// via event.locals.accountEmail (cookie session). If unauthenticated, the
+			// proxy routes return 401 and the state machine bails out gracefully.
+			await bootSyncStateMachine();
+		} catch (err) {
+			bootError = err instanceof Error ? err.message : 'Unknown error';
+		}
+	});
+
+	onDestroy(() => {
+		stopSyncStateMachine();
+	});
 </script>
 
-{#if isNavigating}
-	<div class="loading">
-		<p>Loading recent threads…</p>
-		<ol class="skeletons" aria-hidden="true">
-			{#each Array(6) as _, i (i)}
-				<li>
-					<div class="sk line-1"></div>
-					<div class="sk line-2"></div>
-				</li>
-			{/each}
-		</ol>
-	</div>
-{:else if data.status === 'error'}
+{#if bootError}
 	<div class="error" role="alert">
-		<p>Couldn’t load your threads.</p>
-		<p class="err-detail">{data.message}</p>
-		<a class="retry" href={resolve('/universe')}>Retry</a>
+		<p>Couldn’t start sync.</p>
+		<p class="err-detail">{bootError}</p>
+		<button type="button" onclick={() => location.reload()}>Retry</button>
 	</div>
 {:else}
-	<ThreadList rows={data.rows} />
+	<SenderList onSelectDomain={(d) => (openDomain = d)} />
+	{#if openDomain}
+		<ThreadDrawer domain={openDomain} onClose={() => (openDomain = null)} />
+	{/if}
 {/if}
 
 <style>
-	.loading p {
-		color: #9a9a9e;
-	}
-	.skeletons {
-		list-style: none;
-		padding: 0;
-		margin: 1rem 0 0 0;
-	}
-	.skeletons li {
-		padding: 0.85rem 0;
-		border-bottom: 1px solid #1f1f23;
-	}
-	.sk {
-		background: #1a1a1d;
-		border-radius: 4px;
-		height: 0.8rem;
-		animation: pulse 1.4s ease-in-out infinite;
-	}
-	.sk.line-1 {
-		width: 60%;
-		margin-bottom: 0.4rem;
-	}
-	.sk.line-2 {
-		width: 85%;
-	}
-	@keyframes pulse {
-		0%,
-		100% {
-			opacity: 0.6;
-		}
-		50% {
-			opacity: 1;
-		}
-	}
 	.error {
 		padding: 2rem 0;
 		color: #ffb4b4;
@@ -79,9 +56,5 @@
 	.err-detail {
 		color: #9a9a9e;
 		font-size: 0.9rem;
-	}
-	.retry {
-		display: inline-block;
-		margin-top: 0.5rem;
 	}
 </style>

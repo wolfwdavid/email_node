@@ -1,4 +1,4 @@
-import type { GmailMessageResource } from '$lib/server/gmail/batch-client';
+import type { GmailMessageResource } from './batch-constants';
 import type { MessageRow } from '$lib/db/schema';
 
 function findHeader(meta: GmailMessageResource, name: string): string {
