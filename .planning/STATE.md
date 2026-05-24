@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 02-01-PLAN.md (Dexie schema + reactive stores)
-last_updated: "2026-05-20T16:41:20.342Z"
+stopped_at: Completed 02-03-PLAN.md (state machine + universe UI)
+last_updated: "2026-05-24T16:10:57.377Z"
 progress:
   total_phases: 6
   completed_phases: 1
   total_plans: 7
-  completed_plans: 5
+  completed_plans: 6
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-05-16)
 ## Current Position
 
 Phase: 02 (persistence-sync) — EXECUTING
-Plan: 2 of 4
+Plan: 4 of 4 (02-04 incremental sync next)
 
 ## Performance Metrics
 
@@ -53,6 +53,7 @@ Plan: 2 of 4
 | Phase 01-connect-see P03 | 14min | 3 tasks | 16 files |
 | Phase 02-persistence-sync P02-02 | 15min | 3 tasks | 10 files |
 | Phase 02-persistence-sync P01 | 16 | 3 tasks | 10 files |
+| Phase 02-persistence-sync P03 | 70min | 5 tasks | 31 files |
 
 ## Accumulated Context
 
@@ -81,6 +82,12 @@ Decisions are logged in PROJECT.md `Key Decisions` table (10 decisions captured 
 - [Phase 02-persistence-sync]: Dexie 4 Observable vs Svelte 5 Readable type mismatch bridged via asReadable<T>() cast helper inside stores.ts
 - [Phase 02-persistence-sync]: happy-dom test env opt-in via per-file docblock; fake-indexeddb/auto for IDB. Keeps global env=node for Phase 1 server tests
 - [Phase 02-persistence-sync]: Compound-index range bounds use [-Infinity, Infinity] (number sentinels) — cleaner than Dexie.minKey/maxKey in Dexie 4 typings
+- [Phase 02-persistence-sync]: BLOCKER 7 Option B: bootSyncStateMachine takes no accountEmail; auth is server-side via locals.accountEmail cookie session
+- [Phase 02-persistence-sync]: Atomic per-batch checkpoint: db.transaction(rw, db.messages, db.syncState, ...) wraps both bulkPut(rows) AND syncState.put for SYNC-06 correctness
+- [Phase 02-persistence-sync]: WARNING 11: SyncChip badge uses uncapped db.errors.count() liveQuery; recentErrors(20) only feeds the flyout list
+- [Phase 02-persistence-sync]: batch-client constants + BatchClientResult/Event types relocated to $lib/sync/batch-constants.ts so the browser state machine can import them without tripping the SvelteKit server-import guard
+- [Phase 02-persistence-sync]: MSW browser worker bootstrap co-located with consumer (universe/+page.svelte onMount); parent-layout top-level scripts do not deterministically run before child onMount during hydration
+- [Phase 02-persistence-sync]: asReadable in stores.ts wraps Subscription.unsubscribe in an Unsubscriber thunk; cast-only version broke Svelte fromStore cleanup (resolves 02-01 deferred-items)
 
 ### Pending Todos
 
@@ -92,6 +99,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-20T16:41:20.334Z
-Stopped at: Completed 02-01-PLAN.md (Dexie schema + reactive stores)
+Last session: 2026-05-24T16:10:57.374Z
+Stopped at: Completed 02-03-PLAN.md (state machine + universe UI)
 Resume file: None

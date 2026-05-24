@@ -10,7 +10,7 @@ Six phases take Email Node from a fresh SvelteKit scaffold to a working single-u
 - Integer phases (1, 2, 3): Planned milestone work
 - Decimal phases (2.1, 2.2): Reserved for urgent insertions (none currently)
 
-- [ ] **Phase 1: Connect & See** — OAuth + scaffold + minimum proof the Gmail wiring works
+- [x] **Phase 1: Connect & See** — OAuth + scaffold + minimum proof the Gmail wiring works (completed 2026-05-24)
 - [ ] **Phase 2: Persistence & Sync** — Dexie cache + progressive 30-day sync + incremental polling + resume-after-crash
 - [ ] **Phase 3: Brains** — Voyage embeddings + k-means clustering + Claude cluster naming + on-demand summaries
 - [ ] **Phase 4: The Universe** — Threlte 3D galaxy scene + logos + camera flights + camera-preserving relayout
@@ -63,7 +63,7 @@ Plans:
 Plans:
 - [x] 02-01: Dexie schema + reactive store layer — `messages`, `syncState`, `errors` tables with indexes; Svelte 5 runes wrapping `liveQuery` for the UI.
 - [x] 02-02: Gmail proxy client — wrapping fetch with OAuth refresh, `/batch/gmail/v1` support, exponential backoff, retry-after honor, error log emission.
-- [ ] 02-03: Initial 30-day progressive sync — state machine (idle → fetching_recent → fetching_history → live), browser-driven batch loop with atomic Dexie checkpoint per batch, /universe rewrite (Dexie-driven SenderList + ThreadDrawer + SyncChip + ErrorFlyout), resume-after-crash.
+- [x] 02-03: Initial 30-day progressive sync — state machine (idle → fetching_recent → fetching_history → live), browser-driven batch loop with atomic Dexie checkpoint per batch, /universe rewrite (Dexie-driven SenderList + ThreadDrawer + SyncChip + ErrorFlyout), resume-after-crash.
 - [ ] 02-04: Incremental sync via `history.list` — historyId tracking, poll cadence (5min focused / 30min backgrounded), historyId-404 fallback to recent-window re-sync.
 
 ### Phase 3: Brains
@@ -167,8 +167,8 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6.
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Connect & See | 0/3 | Not started | - |
-| 2. Persistence & Sync | 0/4 | Not started | - |
+| 1. Connect & See | 3/3 | Complete   | 2026-05-24 |
+| 2. Persistence & Sync | 3/4 | In Progress|  |
 | 3. Brains | 0/4 | Not started | - |
 | 4. The Universe | 0/5 | Not started | - |
 | 5. Triage | 0/3 | Not started | - |

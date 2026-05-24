@@ -15,12 +15,12 @@ Single-user web app: SvelteKit + Threlte + Gmail API + Claude API. Each REQ maps
 
 ### Sync & Persistence
 
-- [ ] **SYNC-01**: App performs progressive initial sync — recent 30 days first (visible in galaxy within 5 seconds of auth), older history streams in the background until the full inbox is hydrated.
+- [x] **SYNC-01**: App performs progressive initial sync — recent 30 days first (visible in galaxy within 5 seconds of auth), older history streams in the background until the full inbox is hydrated.
 - [ ] **SYNC-02**: App performs incremental sync via `users.history.list` against a stored `historyId`; polls every 5 minutes when focused and 30 minutes when backgrounded.
 - [x] **SYNC-03**: All Gmail API calls go through a wrapping client that handles 429 / 5xx with exponential backoff (1s/2s/4s/8s/60s, plus `Retry-After` honor) and uses the `/batch/gmail/v1` endpoint for bulk message fetches (≤100 IDs/batch).
 - [x] **SYNC-04**: All email metadata, embeddings (int8 quantized), cluster centroids, company-node aggregates, and logo blobs persist in IndexedDB via Dexie; never re-fetched if already present.
-- [ ] **SYNC-05**: Every sync stage has explicit loading, empty, and error UI states ("Loading 12,431 of 87,209 emails," "Rate limited — backing off," "Brandfetch unreachable, using favicon"); never silent spinners.
-- [ ] **SYNC-06**: Sync state machine persists progress every batch; on crash/reload, resumes from the last successful checkpoint instead of restarting.
+- [x] **SYNC-05**: Every sync stage has explicit loading, empty, and error UI states ("Loading 12,431 of 87,209 emails," "Rate limited — backing off," "Brandfetch unreachable, using favicon"); never silent spinners.
+- [x] **SYNC-06**: Sync state machine persists progress every batch; on crash/reload, resumes from the last successful checkpoint instead of restarting.
 - [ ] **SYNC-07**: On `historyId` invalidation (404 from `history.list` after long offline period), falls back to a recent-window re-sync rather than failing.
 
 ### AI & Clustering
@@ -127,12 +127,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AUTH-01 | Phase 1 | Complete |
 | AUTH-02 | Phase 1 | Complete |
 | AUTH-03 | Phase 1 | Complete |
-| SYNC-01 | Phase 2 | Pending |
+| SYNC-01 | Phase 2 | Complete |
 | SYNC-02 | Phase 2 | Pending |
 | SYNC-03 | Phase 2 | Complete |
 | SYNC-04 | Phase 2 | Complete |
-| SYNC-05 | Phase 2 | Pending |
-| SYNC-06 | Phase 2 | Pending |
+| SYNC-05 | Phase 2 | Complete |
+| SYNC-06 | Phase 2 | Complete |
 | SYNC-07 | Phase 2 | Pending |
 | AI-01 | Phase 3 | Pending |
 | AI-02 | Phase 3 | Pending |
