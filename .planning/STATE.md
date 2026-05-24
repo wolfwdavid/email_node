@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 02-03-PLAN.md (state machine + universe UI)
-last_updated: "2026-05-24T16:10:57.377Z"
+stopped_at: Completed 02-04-PLAN.md (incremental polling + history-fallback). Phase 2 complete — ready for verification.
+last_updated: "2026-05-24T17:52:43.426Z"
 progress:
   total_phases: 6
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 7
-  completed_plans: 6
+  completed_plans: 7
 ---
 
 # Project State
@@ -54,6 +54,7 @@ Plan: 4 of 4 (02-04 incremental sync next)
 | Phase 02-persistence-sync P02-02 | 15min | 3 tasks | 10 files |
 | Phase 02-persistence-sync P01 | 16 | 3 tasks | 10 files |
 | Phase 02-persistence-sync P03 | 70min | 5 tasks | 31 files |
+| Phase 02-persistence-sync P04 | 90min | 3 tasks | 12 files |
 
 ## Accumulated Context
 
@@ -88,6 +89,11 @@ Decisions are logged in PROJECT.md `Key Decisions` table (10 decisions captured 
 - [Phase 02-persistence-sync]: batch-client constants + BatchClientResult/Event types relocated to $lib/sync/batch-constants.ts so the browser state machine can import them without tripping the SvelteKit server-import guard
 - [Phase 02-persistence-sync]: MSW browser worker bootstrap co-located with consumer (universe/+page.svelte onMount); parent-layout top-level scripts do not deterministically run before child onMount during hydration
 - [Phase 02-persistence-sync]: asReadable in stores.ts wraps Subscription.unsubscribe in an Unsubscriber thunk; cast-only version broke Svelte fromStore cleanup (resolves 02-01 deferred-items)
+- [Phase 02-persistence-sync]: Plan 02-04: Fire-and-forget bootSyncStateMachine in handleHistoryFallback so the chip surfaces history-expired before the inline re-sync wipes it
+- [Phase 02-persistence-sync]: Plan 02-04: history-fallback chip state driven by most-recent errors row (kind=history_fallback) rather than a new syncState field — keeps schema at v1 for Phase 3 v2 bump
+- [Phase 02-persistence-sync]: Plan 02-04: scheduleNextPoll is also the visibilitychange handler — flipping focus cancels in-flight timer and reschedules with new cadence in one idempotent call
+- [Phase 02-persistence-sync]: Plan 02-04: dynamic import('./state-machine') in incremental-poll breaks the circular module-load dep without runtime cost
+- [Phase 02-persistence-sync]: Plan 02-04: in-app /api/gmail/history MSW handler in src/mocks/browser.ts is required — the browser worker must mirror BOTH the Gmail surface AND every in-app proxy or the state machine 500s on real-route fallthrough
 
 ### Pending Todos
 
@@ -99,6 +105,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-24T16:10:57.374Z
-Stopped at: Completed 02-03-PLAN.md (state machine + universe UI)
+Last session: 2026-05-24T17:52:43.422Z
+Stopped at: Completed 02-04-PLAN.md (incremental polling + history-fallback). Phase 2 complete — ready for verification.
 Resume file: None
