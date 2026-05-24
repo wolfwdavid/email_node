@@ -47,12 +47,32 @@ export const handlers = [
 		});
 	}),
 
-	// users.history.list — normal response by default; "expired_id" → 404 fallback.
+	// users.history.list — normal response by default; "expired_id" → 404 fallback;
+	// "fixture_added" returns a synthetic messagesAdded entry for incremental-poll tests.
 	http.get('https://gmail.googleapis.com/gmail/v1/users/:userId/history', ({ request }) => {
 		const url = new URL(request.url);
 		const startHistoryId = url.searchParams.get('startHistoryId');
 		if (startHistoryId === 'expired_id') {
 			return new HttpResponse(null, { status: 404 });
+		}
+		if (startHistoryId === 'fixture_added') {
+			return HttpResponse.json({
+				history: [
+					{
+						id: '2000000',
+						messagesAdded: [
+							{
+								message: {
+									id: 'm-new-1',
+									threadId: 't-new-1',
+									labelIds: ['INBOX', 'UNREAD']
+								}
+							}
+						]
+					}
+				],
+				historyId: '2000001'
+			});
 		}
 		return HttpResponse.json({ history: [], historyId: '1000001' });
 	})
