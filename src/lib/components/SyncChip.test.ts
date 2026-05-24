@@ -67,14 +67,19 @@ describe('SyncChip — SYNC-05 state text', () => {
 	it('shows "rate limited" + amber accent during backoff', async () => {
 		const { getByTestId } = render(SyncChip);
 		await flushLiveQuery();
-		// Trigger backoff state via the singleton; bypass the wait by emitting directly.
-		// We can't easily call backoff.wait() because it schedules a timer.
-		// Use the internal emit path by waiting on a no-op promise.
-		void backoff.wait(50); // schedules; chip subscribes and reflects
-		await flushLiveQuery();
+		// backoff.wait emits 'backing_off' immediately, then schedules a setTimeout
+		// for the requested delay and emits 'idle' after. Use a moderate delay so
+		// the chip has time to render the active state, then await the wait to
+		// complete before the test ends (avoids dangling timers across tests).
+		const waitPromise = backoff.wait(150);
+		// Give Svelte's reactivity one tick to flush the subscriber update.
+		await new Promise((r) => setTimeout(r, 30));
 		const chip = getByTestId('sync-chip');
 		expect(chip.textContent).toContain('rate limited');
 		expect(chip.className).toContain('amber');
+		// Wait for the backoff to naturally complete so the next test sees a
+		// fully reset controller (beforeEach also calls backoff.reset()).
+		await waitPromise;
 	});
 
 	it('shows badge with error count when log non-empty and not in backoff', async () => {

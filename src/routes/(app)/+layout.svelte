@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import HeaderAccount from '$lib/components/HeaderAccount.svelte';
+	import SyncChip from '$lib/components/SyncChip.svelte';
 	import { resolve } from '$app/paths';
 
 	interface PageData {
@@ -11,7 +12,10 @@
 
 <header class="app-header">
 	<a href={resolve('/universe')} class="title">Email Node</a>
-	<HeaderAccount accountEmail={data.accountEmail} />
+	<div class="header-right">
+		<SyncChip />
+		<HeaderAccount accountEmail={data.accountEmail} />
+	</div>
 </header>
 
 <main class="app-main">
@@ -35,6 +39,11 @@
 		text-decoration: none;
 		font-weight: 600;
 		font-size: 1rem;
+	}
+	.header-right {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.75rem;
 	}
 	.app-main {
 		max-width: 720px;

@@ -11,15 +11,22 @@ export interface SenderGroup {
 }
 
 /**
- * Dexie 4's Observable.subscribe() returns a `Subscription` object, while
- * Svelte 5's `Readable.subscribe()` returns an `Unsubscriber` function.
- * The two are structurally compatible at runtime (`subscribe → unsubscribe`)
- * but TypeScript can't reconcile them — Dexie does not have an official
- * Svelte 5 typings page yet. The cast is the documented bridge until either
- * Dexie ships matching types or Svelte loosens its Readable contract.
+ * Dexie 4's Observable.subscribe(next) returns a `Subscription` object
+ * (`{ unsubscribe(): void }`), but Svelte 5's `Readable.subscribe()` MUST
+ * return an `Unsubscriber` (`() => void`). The two are structurally
+ * compatible but the runtime mismatch breaks Svelte's cleanup path —
+ * `stop?.()` throws "stop is not a function" when fromStore unsubscribes.
+ *
+ * This wrapper adapts the contract: it exposes Svelte's `subscribe(fn)`
+ * shape and returns a thunk that calls Dexie's `.unsubscribe()`.
  */
 function asReadable<T>(o: Observable<T>): Readable<T> {
-	return o as unknown as Readable<T>;
+	return {
+		subscribe: (run: (value: T) => void) => {
+			const sub = o.subscribe(run);
+			return () => sub.unsubscribe();
+		}
+	};
 }
 
 // ── Underlying liveQuery factories ─────────────────────────────────────────
