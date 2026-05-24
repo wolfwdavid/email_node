@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { onMount } from 'svelte';
 	import HeaderAccount from '$lib/components/HeaderAccount.svelte';
 	import SyncChip from '$lib/components/SyncChip.svelte';
 	import { resolve } from '$app/paths';
@@ -8,6 +9,21 @@
 		accountEmail: string;
 	}
 	let { data, children }: { data: PageData; children?: Snippet } = $props();
+
+	// E2E test bootstrap: when window.location.search contains ?e2e=1, start
+	// the MSW browser worker so Gmail API URLs (and the /api proxy routes
+	// the state machine fetches) are mocked BEFORE the Universe page's
+	// onMount fires. SvelteKit guarantees parent-layout onMount before
+	// child-page onMount, which gives the worker time to install.
+	onMount(async () => {
+		if (
+			typeof window !== 'undefined' &&
+			new URLSearchParams(window.location.search).get('e2e') === '1'
+		) {
+			const { worker } = await import('../../mocks/browser');
+			await worker.start({ onUnhandledRequest: 'bypass' });
+		}
+	});
 </script>
 
 <header class="app-header">

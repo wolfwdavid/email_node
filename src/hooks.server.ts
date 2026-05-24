@@ -26,5 +26,17 @@ export const handle: Handle = async ({ event, resolve }) => {
 	// privacyAcceptedThisFlow is set per-flow by the landing form action (Plan 01-03).
 	// Default false; the form action re-reads the cookie set by the landing POST.
 	event.locals.privacyAcceptedThisFlow = event.cookies.get('privacy_accepted_flow') === '1';
+
+	// E2E test bypass — only honored when the build runs under Playwright
+	// (which sets PLAYWRIGHT=1 on its webServer env). Stamps locals.accountEmail
+	// from a test-only `e2e_account` cookie so the (app) route group's auth
+	// check passes without going through a real OAuth flow. The MSW browser
+	// worker (loaded in (app)/+layout.svelte when ?e2e=1) handles all Gmail
+	// API mocking, so this bypass is strictly E2E scaffolding.
+	if (process.env.PLAYWRIGHT === '1' && !event.locals.accountEmail) {
+		const e2eCookie = event.cookies.get('e2e_account');
+		if (e2eCookie) event.locals.accountEmail = e2eCookie;
+	}
+
 	return resolve(event);
 };
