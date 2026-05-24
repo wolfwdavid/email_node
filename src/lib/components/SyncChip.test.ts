@@ -104,4 +104,31 @@ describe('SyncChip — SYNC-05 state text', () => {
 		await flushLiveQuery();
 		expect(queryByTestId('error-flyout')).toBeTruthy();
 	});
+
+	it('shows "history expired" text when last error is history_fallback and phase=fetching_recent', async () => {
+		await db.errors.put({
+			id: 'h1',
+			ts: Date.now(),
+			severity: 'warn',
+			kind: 'history_fallback',
+			message: 'expired',
+			context: { historyId: 'old' }
+		});
+		await db.syncState.put({
+			id: 1,
+			phase: 'fetching_recent',
+			historyId: null,
+			recentPageToken: null,
+			recentDone: 0,
+			recentTotal: null,
+			historyPageToken: null,
+			historyDone: 0,
+			historyTotal: null,
+			lastSuccessfulPollAt: null,
+			lastAttemptedAt: null
+		});
+		const { getByTestId } = render(SyncChip);
+		await flushLiveQuery();
+		expect(getByTestId('sync-chip').textContent).toContain('history expired');
+	});
 });
