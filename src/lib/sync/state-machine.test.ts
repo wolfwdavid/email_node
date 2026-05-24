@@ -7,18 +7,21 @@ import { db } from '$lib/db/schema';
 import { bootSyncStateMachine } from './state-machine';
 import { fixture30dMessages, fixture30dMetadata } from '../../mocks/fixtures/messages';
 
-const BASE = 'http://localhost';
-
+// happy-dom sets window.location.href to 'about:blank' by default, so
+// `fetch('/api/...')` in our state-machine becomes an absolute URL of
+// the form `http://localhost:<port>/api/...` only if we set window.location
+// first. We use wildcard `*://*/api/...` patterns so MSW catches whatever
+// URL the test environment produces.
 const defaultHandlers = [
-	http.get(`${BASE}/api/sync/start`, () => HttpResponse.json({ historyId: '1000000' })),
-	http.get(`${BASE}/api/gmail/messages`, () =>
+	http.get('*/api/sync/start', () => HttpResponse.json({ historyId: '1000000' })),
+	http.get('*/api/gmail/messages', () =>
 		HttpResponse.json({
 			messages: fixture30dMessages,
 			nextPageToken: null,
 			resultSizeEstimate: fixture30dMessages.length
 		})
 	),
-	http.post(`${BASE}/api/gmail/batch-get`, async ({ request }) => {
+	http.post('*/api/gmail/batch-get', async ({ request }) => {
 		const body = (await request.json()) as { ids: string[] };
 		const results = body.ids.map((id) => ({
 			contentId: id,
@@ -60,7 +63,7 @@ describe('bootSyncStateMachine — SYNC-01 / SYNC-06', () => {
 	it('first batch is BATCH_SIZE_FIRST_RENDER (10) messages', async () => {
 		const batchSizes: number[] = [];
 		server.use(
-			http.post(`${BASE}/api/gmail/batch-get`, async ({ request }) => {
+			http.post('*/api/gmail/batch-get', async ({ request }) => {
 				const body = (await request.json()) as { ids: string[] };
 				batchSizes.push(body.ids.length);
 				const results = body.ids.map((id) => ({
@@ -93,7 +96,7 @@ describe('bootSyncStateMachine — SYNC-01 / SYNC-06', () => {
 		});
 		let observedPageToken: string | null = null;
 		server.use(
-			http.get(`${BASE}/api/gmail/messages`, ({ request }) => {
+			http.get('*/api/gmail/messages', ({ request }) => {
 				const url = new URL(request.url);
 				observedPageToken = url.searchParams.get('pageToken');
 				return HttpResponse.json({
@@ -109,7 +112,7 @@ describe('bootSyncStateMachine — SYNC-01 / SYNC-06', () => {
 
 	it('translates batch-get events to error-log entries', async () => {
 		server.use(
-			http.post(`${BASE}/api/gmail/batch-get`, async ({ request }) => {
+			http.post('*/api/gmail/batch-get', async ({ request }) => {
 				const body = (await request.json()) as { ids: string[] };
 				const results = body.ids.map((id) => ({
 					contentId: id,
@@ -143,10 +146,10 @@ describe('bootSyncStateMachine — SYNC-01 / SYNC-06', () => {
 		const hasAtomicMessagesAndSyncState = calls.some((args) => {
 			const mode = args[0];
 			if (mode !== 'rw') return false;
-			const tables = args.slice(1, -1);
+			const tables = args.slice(1, -1) as unknown[];
 			if (tables.length < 2) return false;
-			const hasMessages = tables.includes(db.messages as unknown as object);
-			const hasSyncState = tables.includes(db.syncState as unknown as object);
+			const hasMessages = tables.includes(db.messages as unknown);
+			const hasSyncState = tables.includes(db.syncState as unknown);
 			return hasMessages && hasSyncState;
 		});
 		expect(hasAtomicMessagesAndSyncState).toBe(true);
