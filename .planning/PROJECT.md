@@ -13,9 +13,9 @@ Email Node turns your Gmail inbox into an explorable 3D universe instead of a li
 ### Validated
 
 - [x] Connect personal Gmail account via OAuth2 and persist credentials securely — *Validated in Phase 1: Connect & See*
+- [x] Progressively sync the full inbox history: last 30 days first, older months hydrate in background — *Validated in Phase 2: Persistence & Sync (30-day window; full backfill deferred to Phase 6)*
 
 ### Active
-- [ ] Progressively sync the full inbox history: last 30 days first, older months hydrate in background
 - [ ] Group senders into company/domain nodes (e.g. all `@stripe.com` → one Stripe node)
 - [ ] Cluster company nodes into topic galaxies (Work, Finance, Newsletters, Personal, …) using Claude + embeddings
 - [ ] Scale each node's size by email volume it represents
@@ -96,4 +96,4 @@ This document evolves at phase transitions and milestone boundaries.
 Phase 1 (Connect & See) complete — OAuth2 + Gmail wiring is proven end-to-end against a real account; `/universe` renders 50 most-recent threads as a plain list. Next up: Phase 2 (Persistence & Sync) — IndexedDB cache, progressive 30-day sync, resume-after-crash.
 
 ---
-*Last updated: 2026-05-19 after Phase 1 completion*
+*Last updated: 2026-05-24 after Phase 2 completion*
