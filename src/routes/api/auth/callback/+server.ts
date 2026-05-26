@@ -21,6 +21,13 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
 		throw redirect(303, `/?oauth_error=${encodeURIComponent(oauthError)}`);
 	}
 	if (!code || !stateFromGoogle || !stateFromCookie || !codeVerifier) {
+		console.error('[oauth/callback] missing params', {
+			hasCode: !!code,
+			hasStateFromGoogle: !!stateFromGoogle,
+			hasStateFromCookie: !!stateFromCookie,
+			hasCodeVerifier: !!codeVerifier,
+			searchParams: Array.from(url.searchParams.keys())
+		});
 		throw error(400, 'OAuth callback missing required params');
 	}
 	if (stateFromGoogle !== stateFromCookie) {
