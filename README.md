@@ -1,9 +1,16 @@
 # Email Node
 
-Your Gmail inbox as a 3D universe.
+Your Gmail inbox as a 3D universe — that is the goal; the 3D view is not built yet.
 
-Single-user web app. SvelteKit + Threlte + Gmail API + Claude API.
-See `.planning/PROJECT.md` for the vision and `.planning/ROADMAP.md` for the build plan.
+Single-user web app. SvelteKit + Gmail API.
+
+Implemented so far: Gmail OAuth connect and disconnect, inbox sync into the browser's IndexedDB,
+and a sender list with a per-sender thread drawer.
+
+Planned (not built, no dependency installed yet):
+
+- Threlte 3D scene
+- Topic clustering and on-demand thread summaries via the Anthropic API
 
 ## Quickstart (dev)
 
@@ -29,14 +36,16 @@ npm run dev
 ```bash
 npm run lint              # prettier --check + eslint
 npm run check             # svelte-check
-npm run test -- --run     # vitest (passes with zero tests in Phase 1)
+npm run test -- --run     # vitest
 npm run build             # adapter-node production build
 ```
 
-All four must exit 0 before any commit lands (enforced by Husky pre-commit).
+All four should exit 0 before any commit lands (the Husky pre-commit hook runs prettier and eslint on staged files).
 
 ## Privacy
 
-Email metadata (subject + first 200 characters of each thread) is sent to Anthropic
-for clustering. Full email bodies stay local and are only sent on explicit "Summarize"
-click. The in-app disclosure on first connect covers the full data flow.
+Today nothing is sent to Anthropic: clustering and "Summarize" are not built, and synced mail
+is cached in this browser's IndexedDB. The planned design, which the in-app disclosure on
+first connect already describes, is to send email metadata (subject + first 200 characters
+of each thread) to Anthropic for clustering, and full email bodies only on explicit
+"Summarize" click.
