@@ -43,3 +43,9 @@ vite.config.ts.timestamp-*
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# local planning notes
+.planning/
+CLAUDE.md
+.claude/
+tasks/*.md
