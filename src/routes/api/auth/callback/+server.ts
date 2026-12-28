@@ -4,6 +4,7 @@ import { dev } from '$app/environment';
 import { google } from 'googleapis';
 import { makeOAuth2Client } from '$lib/server/oauth/client';
 import { getTokenStore } from '$lib/server/token-store';
+import { sealSession, SESSION_MAX_AGE_S } from '$lib/server/crypto';
 
 export const GET: RequestHandler = async ({ url, cookies }) => {
 	const oauthError = url.searchParams.get('error');
@@ -61,13 +62,13 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
 		privacyAcceptedAt: Date.now() // D-06: bind acceptance to this token record
 	});
 
-	// Set the session cookie — the "session" in a single-user app is just the account email.
-	cookies.set('session_account', accountEmail, {
+	// Set the session cookie — the account email, sealed so the client cannot forge it.
+	cookies.set('session_account', sealSession(accountEmail), {
 		path: '/',
 		httpOnly: true,
 		sameSite: 'lax',
 		secure: !dev,
-		maxAge: 60 * 60 * 24 * 30 // 30 days
+		maxAge: SESSION_MAX_AGE_S
 	});
 
 	// D-12: no interim screen — list rendering IS the confirmation.
