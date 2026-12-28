@@ -2,6 +2,7 @@ import type { ServerInit, Handle } from '@sveltejs/kit';
 import { dev } from '$app/environment';
 import { env } from '$env/dynamic/private';
 import { assertEnv } from '$lib/server/env';
+import { unsealSession } from '$lib/server/crypto';
 import { initTokenStore } from '$lib/server/token-store';
 
 export const init: ServerInit = async () => {
@@ -26,7 +27,7 @@ export const init: ServerInit = async () => {
 };
 
 export const handle: Handle = async ({ event, resolve }) => {
-	event.locals.accountEmail = event.cookies.get('session_account') ?? null;
+	event.locals.accountEmail = unsealSession(event.cookies.get('session_account'));
 	// privacyAcceptedThisFlow is set per-flow by the landing form action (Plan 01-03).
 	// Default false; the form action re-reads the cookie set by the landing POST.
 	event.locals.privacyAcceptedThisFlow = event.cookies.get('privacy_accepted_flow') === '1';

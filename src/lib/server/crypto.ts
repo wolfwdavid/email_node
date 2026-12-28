@@ -34,3 +34,24 @@ export function unseal(payload: string): string {
 	decipher.setAuthTag(tag);
 	return Buffer.concat([decipher.update(ct), decipher.final()]).toString('utf8');
 }
+
+export const SESSION_MAX_AGE_S = 60 * 60 * 24 * 30; // 30 days
+
+/** Session cookie value: the account email + expiry, authenticated by the GCM tag. */
+export function sealSession(accountEmail: string): string {
+	return seal(
+		JSON.stringify({ session: accountEmail, exp: Date.now() + SESSION_MAX_AGE_S * 1000 })
+	);
+}
+
+/** Returns the account email, or null for anything not sealed by sealSession or expired. */
+export function unsealSession(cookie: string | undefined): string | null {
+	if (!cookie) return null;
+	try {
+		const { session, exp } = JSON.parse(unseal(cookie));
+		const valid = typeof session === 'string' && session && typeof exp === 'number';
+		return valid && exp > Date.now() ? session : null;
+	} catch {
+		return null;
+	}
+}

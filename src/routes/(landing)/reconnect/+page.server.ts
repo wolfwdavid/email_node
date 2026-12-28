@@ -2,13 +2,14 @@ import type { Actions, PageServerLoad } from './$types';
 import { redirect, fail } from '@sveltejs/kit';
 import { dev } from '$app/environment';
 import { getTokenStore } from '$lib/server/token-store';
+import { unsealSession } from '$lib/server/crypto';
 
 export const load: PageServerLoad = async ({ cookies }) => {
 	// Try to read the prior account email from the still-set session cookie
 	// (the disconnect/recovery flow clears the TokenStore record but the cookie
 	//  may linger). If we find any record with privacyAcceptedAt > 0, we can
 	//  skip the checkbox per D-11.
-	const lastAccount = cookies.get('session_account');
+	const lastAccount = unsealSession(cookies.get('session_account'));
 	let priorAccepted = false;
 	let lastAccountEmail: string | null = null;
 	if (lastAccount) {

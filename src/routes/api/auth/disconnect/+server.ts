@@ -2,9 +2,10 @@ import type { RequestHandler } from './$types';
 import { redirect } from '@sveltejs/kit';
 import { makeOAuth2Client } from '$lib/server/oauth/client';
 import { getTokenStore } from '$lib/server/token-store';
+import { unsealSession } from '$lib/server/crypto';
 
 export const POST: RequestHandler = async ({ cookies }) => {
-	const accountEmail = cookies.get('session_account');
+	const accountEmail = unsealSession(cookies.get('session_account'));
 	if (accountEmail) {
 		const store = await getTokenStore();
 		const record = await store.load(accountEmail);
